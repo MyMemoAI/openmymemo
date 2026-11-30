@@ -2,6 +2,13 @@
 
 What changed in each release, for people who use OpenMyMemo. Every release is also on [GitHub](https://github.com/MyMemoAI/openmymemo/releases).
 
+## 0.5.1 — 2026-11-30
+
+- **MyMemo Memory sync on Windows no longer stops by itself.** Windows briefly refuses a file while another part of OpenMyMemo is replacing it. Sync used to take that moment as an error: it could stop sending your changes while still showing as connected, or read your sync settings as off. It now waits a moment and tries again, and if a sync session does stop on an error, OpenMyMemo connects again and a new session takes over.
+- The panel's local server now turns away a request for a path outside the panel before it looks at any file. It never served such files; this closes the gap earlier.
+- The Claude Code plugin has its own icon, and the README says what the plugin runs and changes on your computer. The memory and remember skills now say so when OpenMyMemo's tools aren't available, as in chats on claude.ai, which load a plugin's skills but not its local server.
+- Dependencies are updated within their version ranges.
+
 ## 0.5.0 — 2026-11-02
 
 - **Send feedback.** "Send feedback" at the bottom of the panel, in Settings → Help in the Mac and Windows app, and in the Mac app's Help menu opens a GitHub issue or an email to us, with your OpenMyMemo version and operating system already filled in. `openmymemo feedback` prints the same. Nothing is sent until you send it yourself, and nothing from your memory folder is added.
